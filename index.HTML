@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مطعم الجمال</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay {
+    text-align: center;
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 20px;
+}
+
+h1 {
+    font-size: 50px;
+}
+
+.btn {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#ff416c,#ff4b2b);
+    color: white;
+    cursor: pointer;
+}
+
+/* Sections */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Menu */
+.items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    margin: 15px;
+    padding: 15px;
+    border-radius: 15px;
+    width: 220px;
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.card button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    background: #ff4b2b;
+    border: none;
+    border-radius: 10px;
+    color: white;
+}
+
+/* Offers */
+.offer {
+    background: linear-gradient(45deg,#ff416c,#ff4b2b);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+/* Reviews */
+.review {
+    background: rgba(255,255,255,0.05);
+    margin: 10px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* Floating buttons */
+.whatsapp, .call {
+    position: fixed;
+    right: 20px;
+    padding: 15px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+}
+
+.whatsapp {
+    bottom: 20px;
+    background: #25D366;
+}
+
+.call {
+    bottom: 80px;
+    background: #0077b6;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#">الرئيسية</a>
+<a href="#menu">المنيو</a>
+<a href="#offers">العروض</a>
+<a href="#reviews">آراء العملاء</a>
+</nav>
+
+<div class="hero">
+<div class="overlay">
+<h1>🍔 مطعم الجمال</h1>
+<p>أفضل تجربة أكل في مصر</p>
+<button class="btn" onclick="scrollToMenu()">اطلب الآن</button>
+</div>
+</div>
+
+<section id="menu">
+<h2>🍽️ المنيو</h2>
+
+<div class="items">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<h3>برجر</h3>
+<p>50 جنيه</p>
+<button onclick="order('برجر')">اطلب</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1548365328-5c3d2b3f3d0e">
+<h3>بيتزا</h3>
+<p>70 جنيه</p>
+<button onclick="order('بيتزا')">اطلب</button>
+</div>
+</div>
+</section>
+
+<section id="offers">
+<h2>🔥 العروض</h2>
+<div class="offer">
+🔥 خصم 30% لفترة محدودة
+</div>
+</section>
+
+<section id="reviews">
+<h2>⭐ آراء العملاء</h2>
+
+<div class="review">😍 الأكل تحفة جدًا</div>
+<div class="review">🔥 أفضل مطعم جربته</div>
+<div class="review">👌 خدمة ممتازة</div>
+
+</section>
+
+<div class="whatsapp" onclick="whatsapp()">📲</div>
+<div class="call" onclick="call()">📞</div>
+
+<script>
+function scrollToMenu() {
+    document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+
+function order(item) {
+    alert("تم طلب " + item);
+}
+
+function whatsapp() {
+    window.open("https://wa.me/201000000000");
+}
+
+function call() {
+    window.open("tel:01000000000");
+}
+</script>
+
+</body>
+</html>
